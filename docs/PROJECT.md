@@ -21,29 +21,32 @@ and selected members (board/treasurer) get a **backoffice** to manage members an
 
 ## Roadmap
 
-| Phase                    | Scope                                                                                                                                            | Status          |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| 0 — Landing              | Header with brand + disabled "Área de Sócio" and "Brevemente disponível para sócios"; two square tiles linking to Instagram and Facebook; footer | **Done**        |
-| 1 — Public info          | About us, contacts, events/news, how to become a member, privacy policy                                                                          | Proposed        |
-| 2 — Members data & login | Supabase project, schema, Excel import, member login (email code), dues status page                                                              | Next major step |
-| 3 — Backoffice           | Board/treasurer screens: manage members, record payments, export                                                                                 | Planned         |
-| 4 — Member card          | Digital card (member number, name, photo, validity, QR code); optional Apple/Google Wallet                                                       | Planned         |
-| 5 — Member content       | Documents, discounts, event sign-up; online dues payment (MB WAY / Multibanco)                                                                   | Idea            |
+| Phase                 | Scope                                                                                                                                            | Status          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| 0 — Landing           | Header with brand + disabled "Área de Sócio" and "Brevemente disponível para sócios"; two square tiles linking to Instagram and Facebook; footer | **Done**        |
+| 1 — Public info       | About us, contacts, events/news, how to become a member, privacy policy                                                                          | Proposed        |
+| 2 — Backoffice        | Staff login (email code), roles, members and fees screens, audit log ([0008](decisions/0008-backoffice-roles-and-fees.md)); local stack works    | **In progress** |
+| 2b — Go live + import | Hosted Supabase project (EU), SMTP for login emails, import the real Excel files, Vercel env vars                                                | Next            |
+| 3 — Members area      | Member login with the same email code; members see their own dues status                                                                         | Planned         |
+| 3b — More backoffice  | Bar tabs (CONSUMOS), monthly accounts and inventory (BALANCETES) with a printable version for signatures, Excel export                           | Planned         |
+| 4 — Member card       | Digital card (member number, name, photo, validity, QR code); optional Apple/Google Wallet                                                       | Planned         |
+| 5 — Member content    | Documents, discounts, event sign-up; online dues payment (MB WAY / Multibanco)                                                                   | Idea            |
 
 ## Decisions
 
 Each decision has a short record in [`decisions/`](decisions/). Change a decision by adding a
 new record that supersedes the old one, never by editing history.
 
-| #                                               | Decision                                                      | Status   |
-| ----------------------------------------------- | ------------------------------------------------------------- | -------- |
-| [0001](decisions/0001-nextjs-framework.md)      | Next.js (App Router, TypeScript) as the framework             | Accepted |
-| [0002](decisions/0002-supabase-backend.md)      | Supabase for login, database and file storage (EU region)     | Accepted |
-| [0003](decisions/0003-vercel-hosting.md)        | Vercel hosting; Hobby now, Pro when the members area launches | Accepted |
-| [0004](decisions/0004-styling-and-brand.md)     | CSS Modules + design tokens, orange brand, self-hosted font   | Accepted |
-| [0005](decisions/0005-member-login-and-dues.md) | Email-code login; dues computed from payments; Excel import   | Proposed |
-| [0006](decisions/0006-dynamic-qr-code.md)       | Dynamic QR code via our own `/qr` redirect                    | Accepted |
-| [0007](decisions/0007-own-domain.md)            | Own domain `quadradaacd.com`; printed QR codes use it         | Accepted |
+| #                                                   | Decision                                                      | Status             |
+| --------------------------------------------------- | ------------------------------------------------------------- | ------------------ |
+| [0001](decisions/0001-nextjs-framework.md)          | Next.js (App Router, TypeScript) as the framework             | Accepted           |
+| [0002](decisions/0002-supabase-backend.md)          | Supabase for login, database and file storage (EU region)     | Accepted           |
+| [0003](decisions/0003-vercel-hosting.md)            | Vercel hosting; Hobby now, Pro when the members area launches | Accepted           |
+| [0004](decisions/0004-styling-and-brand.md)         | CSS Modules + design tokens, orange brand, self-hosted font   | Accepted           |
+| [0005](decisions/0005-member-login-and-dues.md)     | Email-code login; dues computed from payments; Excel import   | Superseded by 0008 |
+| [0006](decisions/0006-dynamic-qr-code.md)           | Dynamic QR code via our own `/qr` redirect                    | Accepted           |
+| [0007](decisions/0007-own-domain.md)                | Own domain `quadradaacd.com`; printed QR codes use it         | Accepted           |
+| [0008](decisions/0008-backoffice-roles-and-fees.md) | Backoffice first: staff roles, fee payments, audit log        | Accepted           |
 
 ## Site map
 
@@ -62,23 +65,29 @@ flowchart TD
         Privacy["/privacidade"]
     end
 
-    subgraph Members["Phase 2+ — members (login required)"]
-        Login["/entrar"]
+    Login["/entrar — email code"]
+
+    subgraph Admin["Phase 2 — backoffice (staff roles)"]
+        Backoffice["/backoffice — overview"]
+        MembersAdmin["/backoffice/socios (+ /novo, /:id)"]
+        Payments["/backoffice/quotas — year grid"]
+        History["/backoffice/historico — audit log"]
+        Access["/backoffice/acessos — admin only"]
+    end
+
+    subgraph Members["Phase 3+ — members (login required)"]
         Area["/area-socio — dues status"]
         Card["/area-socio/cartao"]
     end
 
-    subgraph Admin["Phase 3 — backoffice (board only)"]
-        Backoffice["/backoffice"]
-        MembersAdmin["/backoffice/socios"]
-        Payments["/backoffice/quotas"]
-    end
-
     Home -.-> Public
     Home -.->|"Área de Sócio (disabled now)"| Login
-    Login --> Area --> Card
-    Login --> Backoffice --> MembersAdmin
+    Login --> Backoffice
+    Backoffice --> MembersAdmin
     Backoffice --> Payments
+    Backoffice --> History
+    Backoffice --> Access
+    Login -.-> Area --> Card
 ```
 
 ## Architecture
@@ -95,41 +104,48 @@ flowchart LR
     QR["Member card QR"] --> Verify["/verificar/:id — public check"] --> DB
 ```
 
-### Core data (draft)
+### Core data
 
-- `members` — id, member_number, name, email, photo, joined_at, status.
-- `payments` — member_id, period (month), amount, paid_at, method, recorded_by.
-- `roles` — which users are `admin` (backoffice access).
-- "Paid up to" = latest consecutive paid month, computed from `payments`, never typed by hand.
-- Members see only their own rows; admins manage all. Enforced in the database (RLS), not only in the UI.
+Schema: [`supabase/migrations/`](../supabase/migrations/); why: [0008](decisions/0008-backoffice-roles-and-fees.md).
+
+- `members` — name, nickname, email, phone, joined/left dates, status (ativo/suspenso/saiu), notes. No member number.
+- `fee_payments` — one payment as received (date, method, notes, recorded_by); `fee_payment_months` — the months it covers (one row per member per month, so a month can't be paid twice).
+- `fee_rates` (monthly amount from a given month), `payment_methods` — data, not code.
+- `member_fee_status` view — "paid through" and months behind, computed, never typed.
+- `staff_roles` — admin / tesoureiro / secretario / conselho_fiscal per login.
+- `audit_log` — every change, by whom and when; append-only.
+- Access rules are RLS policies, tested with pgTAP (`supabase/tests/database/`). Members will see only their own rows when the members area opens.
 
 ## Code structure
 
 ```
 src/
   app/                    routes (Next.js App Router)
-    layout.tsx            html shell, metadata, header + footer
-    page.tsx              landing page
+    layout.tsx            html shell, metadata
+    (site)/               public pages with the site header + footer: landing page, /entrar
+    backoffice/           staff area: own header/nav, pages, server actions, _components/
     not-found.tsx         pt-PT 404
     globals.css           design tokens + base styles
     icon.png, apple-icon.png, opengraph-image.png   generated from the logo
   assets/brand/           generated logo files (badge, shield)
-  components/             shared UI, one folder per component (+ .module.css)
+  components/             shared UI, one folder per component (+ .module.css); ui/ = forms, tables, badges
   config/site.ts          name, description, social links: single source of truth
+  lib/supabase/           server, admin (secret key) clients; generated database.types.ts
+  lib/auth/               roles and the access checks every page/action calls (requireStaff, …)
+  lib/backoffice/         queries, form schemas, audit-log wording
+  proxy.ts                refreshes the login session; sends signed-out visitors to /entrar
+supabase/                 config, migrations, seed (fictional sample data), pgTAP tests, email template
 brand/                    original logo files (source of truth)
-scripts/                  build_brand_assets.py
+scripts/                  build_brand_assets.py, add-staff.mjs (create a staff login)
 docs/                     this plan + decision records
 .github/workflows/ci.yml  format, lint, typecheck, build on every PR/push
 ```
 
 Planned additions, created only when the phase needs them:
 
-- `src/app/(public)/…` and `src/app/(members)/…` route groups, `src/app/backoffice/…` (phases 1–3).
-- `src/lib/supabase/` — server and browser clients (phase 2).
-- `supabase/migrations/` — SQL schema and RLS policies, versioned in git (phase 2).
-- `scripts/import-excel` — one-off import of the current Excel files (phase 2).
-- `.env.example` — variable names only; real values in Vercel and a git-ignored `.env.local`.
-- Tests: Vitest for logic (e.g. "paid up to"), Playwright for login/backoffice flows (phase 2).
+- `scripts/import-excel` — one-off import of the real Excel files (phase 2b).
+- `src/app/(members)/…` route group for the members area (phase 3).
+- Playwright tests for the login and backoffice flows.
 
 ## UI guidelines
 
@@ -152,8 +168,10 @@ Planned additions, created only when the phase needs them:
 - [ ] Hero photos of members/activities (landscape, ≥2000px wide, with consent of people shown).
 - [ ] Public contact email / address / NIF for the footer.
 - [x] Domain: `quadradaacd.com` (GoDaddy, auto-renew). Print QR: `brand/qr/` → `https://quadradaacd.com/qr`.
-- [ ] Excel files (phase 2): columns used, number of members, monthly or annual dues.
-- [ ] Who gets backoffice access, and what each of them can change.
+- [x] Excel files: reviewed (members, monthly €5 fees, bar tabs, monthly accounts). Real, up-to-date files to be shared for the import (phase 2b).
+- [x] Backoffice roles: admin, tesoureiro, secretário, conselho fiscal (read-only).
+- [ ] Fee rules: meaning of the codes MB / PG / GALA / CARNAVAL, the "Saldo" column, partial payments, any exemptions.
+- [ ] Names of the people who get each backoffice role.
 
 ## GDPR (RGPD) notes for phase 2+
 

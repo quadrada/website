@@ -1,6 +1,6 @@
 # 0005 — Member login and dues tracking
 
-- Status: Proposed (confirm at the start of phase 2, after reviewing the Excel files)
+- Status: Superseded by [0008](0008-backoffice-roles-and-fees.md)
 - Date: 2026-11-08
 
 ## Proposal
