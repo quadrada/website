@@ -1,0 +1,23 @@
+.main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding-block: var(--space-16);
+  }
+}
+
+.inner {
+  max-width: 28rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}

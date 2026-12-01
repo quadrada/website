@@ -13,6 +13,14 @@
   --color-accent-soft: #ffedd5;
   --color-accent-muted: #fdba74;
   --color-focus: #c2410c;
+  /* Text on --color-accent-strong fills (buttons). */
+  --color-on-accent: #ffffff;
+
+  /* Status colours for the backoffice (paid up, behind, errors); text/soft pairs pass AA. */
+  --color-success: #166534;
+  --color-success-soft: #dcfce7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
 
   --color-instagram: linear-gradient(135deg, #833ab4 0%, #c13584 50%, #e1306c 100%);
   --color-facebook: #0866ff;
@@ -57,6 +65,11 @@
     --color-accent-soft: #3d2210;
     --color-accent-muted: #9a3412;
     --color-focus: #fdba74;
+    --color-on-accent: #17120e;
+    --color-success: #86efac;
+    --color-success-soft: #14301f;
+    --color-danger: #fca5a5;
+    --color-danger-soft: #3b1414;
   }
 }
 
@@ -88,7 +101,7 @@ p {
   margin: 0;
 }
 
-ul[role="list"] {
+:is(ul, ol)[role="list"] {
   list-style: none;
   margin: 0;
   padding: 0;

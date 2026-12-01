@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
-import { SiteFooter } from "@/components/site-footer/SiteFooter";
-import { SiteHeader } from "@/components/site-header/SiteHeader";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
@@ -39,11 +37,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-PT" className={brandFont.variable}>
-      <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

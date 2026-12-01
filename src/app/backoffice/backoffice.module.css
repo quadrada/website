@@ -1,0 +1,293 @@
+.skipLink {
+  position: absolute;
+  left: var(--space-4);
+  top: -10rem;
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+.skipLink:focus {
+  top: var(--space-2);
+}
+
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.brandMark {
+  width: auto;
+  height: 2rem;
+}
+
+.brandSuffix {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.accountText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: right;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.accountEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountRoles {
+  color: var(--color-text-muted);
+}
+
+.signOut {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.signOut:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Scrolls sideways on narrow phones instead of wrapping into a tall block. */
+.nav {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.navLink:hover {
+  color: var(--color-text);
+  background: var(--color-accent-soft);
+}
+
+.navLink[aria-current="page"] {
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-12);
+}
+
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 1.875rem;
+  }
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+}
+
+.sectionTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .filters {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  }
+}
+
+/* minmax(0, …) lets wide tables scroll inside their box instead of widening the page. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.definitionList {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.definitionList dt {
+  color: var(--color-text-muted);
+}
+
+.definitionList dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Year grid: first column stays visible while months scroll sideways. */
+.gridTable th:first-child,
+.gridTable td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  min-width: 10rem;
+}
+
+.gridCell {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+}
+
+.gridPaid {
+  composes: gridCell;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.gridMethod {
+  display: block;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.legend div {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.legend dt {
+  font-weight: 700;
+}
+
+.legend dt::after {
+  content: " =";
+}
+
+.legend dd {
+  margin: 0;
+}
+
+.changes {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
