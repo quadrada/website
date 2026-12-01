@@ -497,4 +497,41 @@
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     },
   },
+
+  // Overrides for the hosted project, applied by `supabase config push`.
+  // SMTP (Resend) is set in the dashboard so its key never lives in this repo.
+  "remotes": {
+    "production": {
+      "project_id": "hjzhwnlggxogzptopjcq",
+      "auth": {
+        "site_url": "https://quadradaacd.com",
+        "additional_redirect_urls": ["https://www.quadradaacd.com"],
+        // Hosted defaults kept as they are; only the local stack is relaxed for development.
+        "email": {
+          "enable_confirmations": true,
+          "max_frequency": "1m0s",
+        },
+        "sms": {
+          "enable_confirmations": true,
+        },
+        "mfa": {
+          "totp": {
+            "enroll_enabled": true,
+            "verify_enabled": true,
+          },
+        },
+      },
+      "db": {
+        "pooler": {
+          "default_pool_size": 15,
+          "max_client_conn": 200,
+        },
+      },
+      "storage": {
+        "vector": {
+          "enabled": false,
+        },
+      },
+    },
+  },
 }
