@@ -25,8 +25,8 @@ and selected members (board/treasurer) get a **backoffice** to manage members an
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | 0 — Landing           | Header with brand + disabled "Área de Sócio" and "Brevemente disponível para sócios"; two square tiles linking to Instagram and Facebook; footer | **Done**        |
 | 1 — Public info       | About us, contacts, events/news, how to become a member, privacy policy                                                                          | Proposed        |
-| 2 — Backoffice        | Staff login (email code), roles, members and fees screens, audit log ([0008](decisions/0008-backoffice-roles-and-fees.md)); local stack works    | **In progress** |
-| 2b — Go live + import | Hosted Supabase project (EU), SMTP for login emails, import the real Excel files, Vercel env vars                                                | Next            |
+| 2 — Backoffice        | Staff login (email code), roles, members and fees screens, audit log ([0008](decisions/0008-backoffice-roles-and-fees.md))                       | **Done**        |
+| 2b — Go live + import | Live: Supabase (West EU, Ireland), Resend SMTP, Vercel env vars, first admin. Left: import the real Excel files                                  | **In progress** |
 | 3 — Members area      | Member login with the same email code; members see their own dues status                                                                         | Planned         |
 | 3b — More backoffice  | Bar tabs (CONSUMOS), monthly accounts and inventory (BALANCETES) with a printable version for signatures, Excel export                           | Planned         |
 | 4 — Member card       | Digital card (member number, name, photo, validity, QR code); optional Apple/Google Wallet                                                       | Planned         |
@@ -172,6 +172,7 @@ Planned additions, created only when the phase needs them:
 - [x] Backoffice roles: admin, tesoureiro, secretário, conselho fiscal (read-only).
 - [ ] Fee rules: meaning of the codes MB / PG / GALA / CARNAVAL, the "Saldo" column, partial payments, any exemptions.
 - [ ] Names of the people who get each backoffice role.
+- [ ] Supabase plan: the free plan pauses after ~1 week without activity and keeps few backups; move to Pro before relying on real member data (see 0002).
 
 ## GDPR (RGPD) notes for phase 2+
 
